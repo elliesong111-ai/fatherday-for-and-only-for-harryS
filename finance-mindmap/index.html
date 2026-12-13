@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金融原理 T8–T11 思维导图</title>
+<meta name="claude:search" content="An interactive mind map that connects four finance topics: risk and return, CAPM, cost of capital and capital structure. Click branches to expand or collapse them, or search for a formula. Cross-topic links, a worked example that uses all four topics and a list of common mistakes follow, laid out as a stone-and-brick study sheet. Also known as a concept map, revision map or corporate-finance cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pan:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#5d5852,#a69f96);--line:light-dark(#b9b3aa,#4a443e);--br:#c8371e;--brs:light-dark(#fbe6e1,#3a1d17);--head:light-dark(#141210,#ece8e2);--headt:light-dark(#fff,#141210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 8px}
+h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;color:var(--mut)}
+.lead b{color:var(--ink)}
+sub,sup{font-size:.72em;line-height:0}
+.m{font-style:italic;white-space:nowrap}
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;background:var(--pan);border:1.5px solid var(--ink)}
+.st{all:unset;box-sizing:border-box;cursor:pointer;padding:18px 18px 20px;border-right:1.5px solid var(--ink);display:flex;flex-direction:column;gap:6px;position:relative}
+.st:last-child{border-right:0}
+.st:hover{background:var(--brs)}
+.st:focus-visible{outline:3px solid var(--br);outline-offset:-3px}
+.st .tn{font-weight:700;color:var(--br);font-size:15px}
+.st .tt{font-size:22px;font-weight:700;line-height:1.2}
+.st .q{color:var(--mut);font-size:15px}
+.st .k{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.st .ar{font-size:14px;color:var(--br);font-weight:600}
+.loop{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mut)}
+.loop b{color:var(--br)}
+@media(max-width:820px){.chain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1.5px solid var(--ink)}}
+@media(max-width:480px){.chain{grid-template-columns:minmax(0,1fr)}.st{border-right:0;border-bottom:1.5px solid var(--ink)}.st:last-child{border-bottom:0}}
+/* tools */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 18px}
+button.b{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--pan);color:var(--ink);cursor:pointer}
+button.b:hover{background:var(--brs)}
+button.b:focus-visible,input:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+input#q{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid var(--ink);background:var(--pan);color:var(--ink);width:min(320px,100%)}
+.hint{font-size:14px;color:var(--mut)}
+/* tree */
+.map{overflow-x:auto;background:var(--pan);border:1.5px solid var(--ink);padding:20px 16px}
+.br{display:flex;align-items:center}
+.kids{display:flex;flex-direction:column;padding-left:30px;position:relative}
+.kids::before{content:"";position:absolute;left:0;top:50%;width:15px;border-top:1.5px solid var(--line)}
+.kids>.br{position:relative;padding:4px 0}
+.kids>.br::before{content:"";position:absolute;left:-15px;top:0;bottom:0;border-left:1.5px solid var(--line)}
+.kids>.br:first-child::before{top:50%}
+.kids>.br:last-child::before{bottom:50%}
+.kids>.br:only-child::before{display:none}
+.kids>.br::after{content:"";position:absolute;left:-15px;top:50%;width:15px;border-top:1.5px solid var(--line)}
+.br.shut>.kids{display:none}
+.n{flex:none;max-width:340px;padding:7px 11px;border:1.5px solid var(--line);background:var(--pan);font-size:15px;line-height:1.45}
+.n.c{cursor:pointer;border-color:var(--ink)}
+.n.c:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+.n b{display:block;font-weight:600}
+.n .f{display:block;font-style:italic;margin-top:2px}
+.n .d{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.n .x{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--br)}
+.n .cnt{font-size:13px;color:var(--mut);font-weight:600;margin-left:6px}
+.n.root{background:var(--br);border-color:var(--br);color:#fff;font-size:17px;max-width:260px}
+.n.root .d{color:#fde3dc}
+.n.top{background:var(--head);border-color:var(--head);color:var(--headt);font-size:16px}
+.n.top .d{color:inherit;opacity:.75}
+.n.k{background:var(--brs);border-color:var(--br)}
+.n.hit{outline:3px solid var(--br);outline-offset:1px}
+@media(max-width:640px){
+ .map{padding:14px 12px}
+ .br{display:block}
+ .kids{padding-left:14px;margin-left:8px;border-left:1.5px solid var(--line)}
+ .kids::before,.kids>.br::before,.kids>.br::after{display:none}
+ .kids>.br{padding:3px 0}
+ .n{max-width:none}
+ .br>.n{margin-bottom:2px}
+}
+/* links */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:20px}
+.card{background:var(--pan);border:1.5px solid var(--ink);padding:18px 20px}
+.card p{font-size:15.5px}
+.card .eq{background:var(--brs);padding:10px 12px;font-style:italic;margin:8px 0 10px;font-size:15.5px;overflow-x:auto}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.flow span{background:var(--bg);padding:4px 9px;border:1px solid var(--line)}
+.flow i{color:var(--br);font-style:normal;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:1.5px solid var(--ink);font-weight:600}
+.scroll{overflow-x:auto}
+/* example */
+.steps{display:grid;gap:0;margin-top:14px;border:1.5px solid var(--ink);background:var(--pan)}
+.sp{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,auto);gap:14px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:baseline}
+.sp:last-child{border-bottom:0}
+.sp .tg{font-weight:700;color:var(--br);font-size:14px}
+.sp .rs{font-weight:700;font-size:20px;white-space:nowrap}
+.sp .w{font-style:italic;color:var(--mut);font-size:15px;display:block}
+@media(max-width:600px){.sp{grid-template-columns:minmax(0,1fr)}.sp .rs{font-size:18px}}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;margin-top:8px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.err{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0;background:var(--pan);border:1.5px solid var(--ink)}
+ul.err li{padding:11px 14px;border-bottom:1px solid var(--line);font-size:15.5px}
+ul.err li:last-child{border-bottom:0}
+ul.err b{color:var(--br)}
+.foot{font-size:14px;color:var(--mut)}
+.alt{background:var(--pan);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.alt .card,.alt .steps,.alt ul.err{background:var(--bg)}
+</style>
+</head>
+<body>
+
+<section class="band">
+ <div class="wrap">
+  <h1>T8–T11 其实只回答一个问题：<br>折现率 r 从哪里来？</h1>
+  <p class="lead">NPV = CF<sub>0</sub> + Σ CF<sub>t</sub> / (1+r)<sup>t</sup>。T7 算出现金流，<b>T8–T11 一步步把 r 算出来</b>：先说明风险为什么要有回报，再给风险定价，再算公司的资本成本，最后选出让资本成本最低的负债比例。</p>
+  <div class="chain" id="chain">
+   <button class="st" data-go="t8"><span class="tn">T8 · 风险与收益</span><span class="tt">风险要补偿</span><span class="q">投资者厌恶风险，所以要风险溢价。但只有系统风险才会得到补偿。</span><span class="k m">要求回报 = r<sub>f</sub> + 风险溢价</span><span class="ar">用什么衡量系统风险？→</span></button>
+   <button class="st" data-go="t9"><span class="tn">T9 · CAPM</span><span class="tt">给风险定价</span><span class="q">用 β 衡量系统风险的“量”，用 MRP 作风险的“价格”。</span><span class="k m">E(R<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub>[E(R<sub>M</sub>) − r<sub>f</sub>]</span><span class="ar">得到股权成本 r<sub>E</sub> →</span></button>
+   <button class="st" data-go="t10"><span class="tn">T10 · 资本成本</span><span class="tt">公司的 r</span><span class="q">把股东和债权人各自要求的回报，按市值加权。</span><span class="k m">WACC = E/V·r<sub>E</sub> + D/V·r<sub>D</sub>(1−T<sub>C</sub>)</span><span class="ar">权重 D/E 应该定多少？→</span></button>
+   <button class="st" data-go="t11"><span class="tn">T11 · 资本结构</span><span class="tt">选最优 D/E</span><span class="q">税盾带来价值，困境成本吃掉价值，两者平衡处最好。</span><span class="k m">V<sub>L</sub> = V<sub>U</sub> + PV(税盾) − PV(困境成本)</span><span class="ar">WACC 最低 ⇔ 公司价值最大</span></button>
+  </div>
+  <p class="loop"><b>↺</b><span>反馈回路：T11 调整 D/E 时，股东风险跟着变（β<sub>E</sub> 和 r<sub>E</sub> 都上升），所以 T10 的 WACC 不是固定的。这正是 T10 的去杠杆、再加杠杆和 T11 的 MM II 共同讲的一件事。</span></p>
+ </div>
+</section>
+
+<section class="band alt" id="mapband">
+ <div class="wrap">
+  <h2>思维导图</h2>
+  <p>点有黑框的节点可以展开或收起，点上方四个色块会跳到对应章节。浅红色节点是每章的核心结论，红字 “↔” 标出和别的章节的连接点。</p>
+  <div class="tools">
+   <button class="b" id="all">全部展开</button>
+   <button class="b" id="trunk">只看主干</button>
+   <input id="q" type="search" placeholder="搜索：β、税盾、YTM…" aria-label="搜索导图">
+   <span class="hint" id="qn"></span>
+  </div>
+  <div class="map"><div id="tree"></div></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>六条贯通线索</h2>
+  <p>四章分开学，像是四组公式；放在一起看，反复出现的其实只有几个想法。</p>
+  <div class="grid">
+   <div class="card">
+    <h3>一条因果链从 T8 走到 T11</h3>
+    <div class="flow"><span>风险厌恶</span><i>→</i><span>要风险溢价</span><i>→</i><span>非系统风险可分散</span><i>→</i><span>只补偿系统风险</span><i>→</i><span>β 衡量</span><i>→</i><span>CAPM 得 r<sub>E</sub></span><i>→</i><span>与 r<sub>D</sub> 加权 = WACC</span><i>→</i><span>D/E 改变 WACC 和价值</span><i>→</i><span>最优 D*</span></div>
+   </div>
+   <div class="card">
+    <h3>四个“加权平均”是同一个想法</h3>
+    <div class="scroll"><table>
+     <thead><tr><th>对象</th><th>公式</th><th>权重</th></tr></thead>
+     <tbody>
+      <tr><td>组合收益 T9</td><td class="m">Σ w<sub>i</sub>E(R<sub>i</sub>)</td><td>投资额占比</td></tr>
+      <tr><td>组合 β T9</td><td class="m">Σ w<sub>i</sub>β<sub>i</sub></td><td>投资额占比</td></tr>
+      <tr><td>资产 β T10</td><td class="m">D/V·β<sub>D</sub> + E/V·β<sub>E</sub></td><td>市值占比</td></tr>
+      <tr><td>WACC T10</td><td class="m">D/V·r<sub>D</sub>(1−T) + E/V·r<sub>E</sub></td><td>市值占比</td></tr>
+     </tbody>
+    </table></div>
+    <p style="margin-top:10px">公司就是一个“组合”，里面装着债和股。<b>唯一不能加权平均的是标准差</b>，因为要考虑相关系数 ρ。</p>
+   </div>
+   <div class="card">
+    <h3>去杠杆公式和 MM II 是同一句话的两种说法</h3>
+    <p>T10 用 β 讲：<span class="m">β<sub>E</sub> = β<sub>A</sub>(1 + D/E)</span>。T11 用回报率讲：<span class="m">r<sub>E</sub> = r<sub>U</sub> + D/E·(r<sub>U</sub> − r<sub>D</sub>)</span>。把 β<sub>E</sub> 代入 CAPM，并设 β<sub>D</sub> = 0（即 r<sub>D</sub> = r<sub>f</sub>）：</p>
+    <div class="eq">r<sub>E</sub> = r<sub>f</sub> + β<sub>A</sub>(1+D/E)·MRP = (r<sub>f</sub> + β<sub>A</sub>MRP) + D/E·β<sub>A</sub>MRP = r<sub>U</sub> + D/E·(r<sub>U</sub> − r<sub>D</sub>)</div>
+    <p>两者都在说：<b>负债不改变业务风险（β<sub>A</sub>、r<sub>U</sub>），只是把风险集中到股东身上</b>。课件里的去杠杆公式不含税，对应的是无税版 MM II。</p>
+   </div>
+   <div class="card">
+    <h3>利息税盾出现了两次，是同一笔钱</h3>
+    <p>T10：在 WACC 里用税后 <span class="m">r<sub>D</sub>(1−T<sub>C</sub>)</span>。$100,000 债务、10% 利率、35% 税率，少交 $3,500 税，实际利率是 6.5%。</p>
+    <p>T11：每年税盾 = T<sub>C</sub> × 利息。永续债务时 <span class="m">V<sub>L</sub> = V<sub>U</sub> + T<sub>C</sub>·D</span>。</p>
+    <p>一个在分母里让 WACC 变低，一个在分子里让价值变高，说的是同一件事。</p>
+   </div>
+   <div class="card">
+    <h3>“风险”这个词在四章里的意思越来越窄</h3>
+    <div class="flow"><span>T8 标准差 = 总风险</span><i>→</i><span>T9 只有 β（系统风险）被定价</span><i>→</i><span>T10 β<sub>A</sub> 经营风险 + D/E 财务风险</span><i>→</i><span>T11 杠杆加大股东风险和违约风险</span></div>
+    <p style="margin-top:10px">所以 Walmart 的标准差（30%）比 Amazon（20%）大，但 Amazon 的 β 更高（1.38 对 0.65），要求的回报也更高。</p>
+   </div>
+   <div class="card">
+    <h3>WACC 的使用条件，正是 T11 要放松的假设</h3>
+    <p>T10 说 WACC 只在三个条件下可用：项目风险等于公司平均风险、D/E 保持不变、杠杆主要通过税盾影响价值。</p>
+    <p>项目风险不同时，用 pure-play 方法；D/E 变化时，用 T11 的 MM 和权衡理论。只有在无税的完美市场里，WACC 才真的不随杠杆改变（= r<sub>U</sub>）。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <div class="two">
+   <div>
+    <h2>一道题串起三章：Miller 的资本成本</h2>
+    <p>课件 T10 的例题。Miller 没有独立上市的股票，只能借用同行的 β。条件：目标 D/E = 0.22，T<sub>C</sub> = 30%，r<sub>f</sub> = 5%，MRP = 4%，r<sub>D</sub> = 7%。</p>
+    <div class="steps">
+     <div class="sp"><span class="tg">T10 去杠杆</span><span>用每家同行<b>自己的</b> D/E：AB InBev 0.78/1.4784，Boston Beer 0.83/1.0182，Heineken 0.56/1.5255<span class="w">= 0.528、0.815、0.367，取平均</span></span><span class="rs">β<sub>A</sub> ≈ 0.570</span></div>
+     <div class="sp"><span class="tg">T10 再加杠杆</span><span>用 Miller 的<b>目标</b> D/E<span class="w">0.570 × (1 + 0.22)</span></span><span class="rs">β<sub>E</sub> ≈ 0.695</span></div>
+     <div class="sp"><span class="tg">T9 CAPM</span><span>股权成本<span class="w">5% + 0.695 × 4%</span></span><span class="rs">r<sub>E</sub> ≈ 7.78%</span></div>
+     <div class="sp"><span class="tg">T10 WACC</span><span>D/V = 0.22/1.22 ≈ 0.18，E/V ≈ 0.82<span class="w">0.18 × 7% × (1−0.3) + 0.82 × 7.78%</span></span><span class="rs">WACC ≈ 7.26%</span></div>
+     <div class="sp"><span class="tg">T11 视角</span><span>如果 Miller 提高 D/E，β<sub>E</sub> 和 r<sub>E</sub> 上升（MM II），税盾让 WACC 下降；但负债过多时困境成本会把 WACC 推回去。</span><span class="rs">找 D*</span></div>
+    </div>
+    <p class="foot" style="margin-top:10px">T11 的 Old School 例题也可以这样验算：V<sub>U</sub> = 9000 × 0.65 / 17% ≈ $34,412；发行 D = $17,206 后，V<sub>L</sub> ≈ $40,434，r<sub>E</sub> ≈ 20.37%，WACC ≈ 14.47%（低于 r<sub>U</sub> = 17%）。</p>
+   </div>
+   <div>
+    <h2>易错点</h2>
+    <ul class="err">
+     <li><b>T8</b> 样本方差除以 <b>T−1</b>，最后别忘了开根号。</li>
+     <li><b>T8</b> 估计期望收益用算术平均；买入持有的复合收益用几何平均。</li>
+     <li><b>T8</b> 期望收益不一定是某个真实会出现的结果。</li>
+     <li><b>T9</b> 组合标准差 <b>不能</b> 按权重平均；组合收益和组合 β 可以。</li>
+     <li><b>T9</b> 无风险资产的 β 是 0，市场组合的 β 是 1。r<sub>f</sub> 的期限要和项目期限一致。</li>
+     <li><b>T10</b> r<sub>D</sub> 用现有债券的 <b>YTM</b>，不是票面利率。</li>
+     <li><b>T10</b> 股利增长模型用 <b>Div<sub>1</sub></b> = Div<sub>0</sub>(1+g)。</li>
+     <li><b>T10</b> 权重用 <b>市场价值</b>（股价 × 股数），不是账面价值。</li>
+     <li><b>T10</b> 去杠杆用同行自己的 D/E，再加杠杆用目标公司的 D/E。</li>
+     <li><b>T11</b> 有税时 MM II 多一个 (1−T<sub>C</sub>)；V<sub>L</sub> = V<sub>U</sub> + T<sub>C</sub>D 只适用于永续债务。</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <p class="foot">内容整理自 FIN 2000 Topic 8–11 课件的印刷文字。课件上的手写批注没有读取；例题数值是按课件条件重新计算的。</p>
+ </div>
+</section>
+
+<script>
+{
+const N=(t,o={})=>Object.assign({t},o);
+const data=N('折现率 r',{d:'= 要求回报 = 期望回报 = 资本成本',f:'NPV = CF₀ + Σ CFₜ/(1+r)ᵗ',cls:'root',c:[
+ N('T8 风险与收益',{id:'t8',cls:'top',d:'风险为什么需要回报',c:[
+  N('风险厌恶',{d:'期望现金流相同时，选风险更低的',c:[
+   N('风险与收益的权衡',{f:'要求回报 = rf + 风险溢价',d:'rf 补偿时间价值，溢价补偿风险'})]}),
+  N('衡量收益',{c:[
+   N('实现收益',{f:'R = (Div₁ + P₁ − P₀)/P₀',d:'= 股息收益率 + 资本利得收益率'}),
+   N('算术平均',{f:'R̄ = (R₁+…+R_T)/T',d:'用来估计期望收益'}),
+   N('几何平均',{f:'[(1+R₁)…(1+R_T)]^(1/T) − 1',d:'买入持有的复合年收益'}),
+   N('期望收益',{f:'E(R) = Σ pᵢRᵢ',d:'按概率加权，不一定是真实会出现的结果'})]}),
+  N('衡量风险',{c:[
+   N('方差',{f:'Var = Σ(Rₜ − R̄)²/(T−1)',d:'注意除以 T−1'}),
+   N('标准差（波动率）',{f:'SD = √Var',d:'衡量的是总风险'}),
+   N('美国历史数据 1977–2007',{d:'股票 13.34%/14.73%，国债 8.28%/5.65%，国库券 6.00%/0.94%（平均收益/标准差）'})]}),
+  N('风险分解',{k:1,c:[
+   N('非系统风险',{d:'公司或行业特有，可以通过组合分散'}),
+   N('系统风险',{d:'利率、通胀、全球经济，无法分散'}),
+   N('只有系统风险被补偿',{k:1,d:'所以个股的标准差不能解释它的风险溢价',x:'↔ T9 用 β 衡量'})]})]}),
+ N('T9 CAPM',{id:'t9',cls:'top',d:'给系统风险定价',c:[
+  N('组合收益',{f:'E(Rp) = Σ wᵢE(Rᵢ)',d:'w = 投资额占比'}),
+  N('组合风险',{c:[
+   N('标准差不能按权重平均',{d:'West Air 和 Texas Oil 各 50%：单只波动 13.4%，组合远低于此'}),
+   N('两资产组合方差',{f:'w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂'}),
+   N('相关系数 ρ',{d:'介于 −1 和 1 之间；越低，分散效果越好'}),
+   N('充分分散的组合',{d:'总风险 ≈ 系统风险',x:'↔ T8 风险分解'})]}),
+  N('β：衡量系统风险',{k:1,c:[
+   N('市场组合',{d:'所有风险资产按市值组成；常用 S&P 500 代替；β = 1'}),
+   N('定义',{f:'β = Cov(Rᵢ,R_M)/Var(R_M) = ρσᵢ/σ_M',d:'市场涨 1% 时，股票平均涨 β%；无风险资产 β = 0'}),
+   N('组合 β',{f:'βp = Σ wᵢβᵢ'}),
+   N('总风险 vs 系统风险',{d:'Walmart 标准差 30%、β 0.65；Amazon 标准差 20%、β 1.38 → Amazon 要求回报更高'})]}),
+  N('CAPM',{k:1,c:[
+   N('公式',{k:1,f:'E(Rᵢ) = rf + βᵢ[E(R_M) − rf]',d:'rf 补偿时间价值；MRP 是风险的“价格”；β 是风险的“数量”'}),
+   N('推导：回报风险比相等',{f:'(E(Rᵢ) − rf)/βᵢ = E(R_M) − rf'}),
+   N('证券市场线 SML',{d:'E(R) 和 β 之间的直线，斜率 = MRP'}),
+   N('负 β 股票',{d:'BAS：4% − 0.3 × 6% = 2.2% < rf，相当于衰退保险'})]}),
+  N('实际估计（Disney）',{c:[
+   N('rf',{d:'用国债收益率，期限和项目匹配（10 年项目用 10 年期）'}),
+   N('β',{d:'回归估计，常用 5 年月度数据；要权衡窗口长短、数据频率和基准指数'}),
+   N('MRP',{d:'例如 Damodaran 的隐含股权风险溢价'}),
+   N('得到股权成本 r_E',{x:'↔ T10 股权成本'})]})]}),
+ N('T10 资本成本',{id:'t10',cls:'top',d:'公司整体的 r',c:[
+  N('股权成本 r_E',{d:'无法直接观察，只能估计',c:[
+   N('CAPM 法',{f:'r_E = rf + β_E·MRP',d:'AT&T：3% + 0.6 × 6% = 6.6%',x:'↔ T9'}),
+   N('股利增长模型',{f:'r_E = Div₁/P₀ + g',d:'Greater States：4 × 1.06/60 + 6% ≈ 13.07%'}),
+   N('两种方法假设不同',{d:'结果不必一致'})]}),
+  N('债务成本 r_D',{c:[
+   N('用现有债券的 YTM',{d:'不是票面利率；没有 YTM 时，按信用评级找同级新债的收益率'}),
+   N('税后成本',{f:'r_D(1 − T_C)',d:'利息可以抵税，股利不行',x:'↔ T11 利息税盾'})]}),
+  N('优先股成本',{f:'r_pfd = Div_pfd/P_pfd',d:'按永续年金计算'}),
+  N('WACC',{k:1,c:[
+   N('公式',{k:1,f:'E/V·r_E + P/V·r_pfd + D/V·r_D(1−T_C)'}),
+   N('权重用市场价值',{d:'股票 = 股价 × 股数；债券 = 报价% × 面值'}),
+   N('适用条件',{d:'① 项目风险 = 公司平均风险 ② D/E 不变 ③ 杠杆主要通过税盾影响价值',x:'↔ T11 放松这些假设'})]}),
+  N('项目资本成本',{c:[
+   N('只用一个折现率会出错',{d:'电子部门 15% < 16.92% 应拒绝，铁路部门 10% > 9.88% 应接受；用公司 12.74% 会两个都判错'}),
+   N('Pure-play 方法',{k:1,c:[
+    N('① 找可比公司',{d:'只做单一业务、经营风险相近的上市公司'}),
+    N('② 去杠杆',{f:'β_A = β_E/(1 + D/E)',d:'用可比公司自己的 D/E'}),
+    N('③ 再加杠杆',{f:'β_E = β_A(1 + D/E)',d:'用目标公司的 D/E'}),
+    N('④ 用 CAPM 算 r_E，再算 WACC',{x:'↔ T9'})]}),
+   N('经营风险 vs 财务风险',{d:'β_A 反映业务本身；D/E 反映财务杠杆',x:'↔ T11 MM II'})]})]}),
+ N('T11 资本结构',{id:'t11',cls:'top',d:'最优的 D/E 是多少',c:[
+  N('度量方式',{f:'D/E 或 D/V = D/(D+E)'}),
+  N('情景 1：完美资本市场',{c:[
+   N('MM I',{f:'V_L = V_U',d:'公司价值（披萨大小）由资产和现金流决定，资本结构只决定怎么切'}),
+   N('“负债更便宜”是错觉',{d:'负债越多，剩下的股权风险越大；股东现金流的波动也更大'}),
+   N('MM II',{f:'r_E = r_U + D/E·(r_U − r_D)',x:'↔ T10 β_E = β_A(1+D/E)'}),
+   N('WACC = r_U',{d:'不随杠杆改变；公司价值也不变'})]}),
+  N('情景 2：有公司税',{c:[
+   N('利息税盾',{f:'= T_C × 利息',d:'EBIT 1000、利息 400、税率 25% 时，投资者共得 850 而不是 750，多出的 100 就是税盾',x:'↔ T10 r_D(1−T)'}),
+   N('MM I（含税）',{f:'V_L = V_U + PV(税盾)',d:'永续债务时 = V_U + T_C·D'}),
+   N('MM II（含税）',{f:'r_E = r_U + D/E·(1−T_C)(r_U − r_D)'}),
+   N('结果',{d:'负债越多，WACC 越低、价值越高。那为什么公司不用 100% 负债？'})]}),
+  N('情景 3：有税 + 财务困境',{c:[
+   N('财务困境成本',{d:'直接成本约占公司价值 3–4%（法律费用等）；间接成本约 10–20%（流失客户、供应商、员工，资产被迫贱卖）'}),
+   N('权衡理论',{k:1,f:'V_L = V_U + PV(税盾) − PV(困境成本)'}),
+   N('WACC 先降后升',{d:'负债增加时 r_D 和 r_E 都上升；负债少时税盾占优，负债多时困境成本占优'}),
+   N('最优资本结构 D*',{k:1,d:'公司价值最大 ⇔ WACC 最低',x:'↔ 回到 NPV 的 r'})]})]})
+]});
+
+const tree=document.getElementById('tree');
+let uid=0;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const r=(n,depth)=>{
+ const has=n.c&&n.c.length,id='n'+(uid++);
+ const cls=['n',n.cls||'',n.k?'k':'',has?'c':''].join(' ');
+ const inner=`<b>${esc(n.t)}${has?`<span class="cnt">+${n.c.length}</span>`:''}</b>${n.f?`<span class="f">${esc(n.f)}</span>`:''}${n.d?`<span class="d">${esc(n.d)}</span>`:''}${n.x?`<span class="x">${esc(n.x)}</span>`:''}`;
+ return `<div class="br${depth>=2&&has?' shut':''}"${n.id?` id="${n.id}"`:''}><div class="${cls}" ${has?`tabindex="0" role="button" aria-expanded="${depth<2}"`:''} data-s="${esc((n.t+' '+(n.f||'')+' '+(n.d||'')+' '+(n.x||'')).toLowerCase())}">${inner}</div>${has?`<div class="kids">${n.c.map(k=>r(k,depth+1)).join('')}</div>`:''}</div>`;
+};
+tree.innerHTML=r(data,0);
+
+const sync=b=>{const n=b.querySelector(':scope>.n');if(n.hasAttribute('aria-expanded'))n.setAttribute('aria-expanded',!b.classList.contains('shut'))};
+const toggle=n=>{const b=n.parentElement;b.classList.toggle('shut');sync(b)};
+tree.addEventListener('click',e=>{const n=e.target.closest('.n.c');if(n)toggle(n)});
+tree.addEventListener('keydown',e=>{const n=e.target.closest('.n.c');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(n)}});
+const brs=()=>tree.querySelectorAll('.br');
+const setAll=open=>brs().forEach(b=>{if(b.querySelector(':scope>.kids')){b.classList.toggle('shut',!open);sync(b)}});
+document.getElementById('all').onclick=()=>setAll(true);
+const trunk=()=>{brs().forEach(b=>{if(!b.querySelector(':scope>.kids'))return;const d=b.parentElement.closest('.br')?(b.parentElement.closest('.br').parentElement.closest('.br')?2:1):0;b.classList.toggle('shut',d>=1);sync(b)})};
+document.getElementById('trunk').onclick=trunk;
+
+document.querySelectorAll('.st').forEach(s=>s.onclick=()=>{
+ trunk();const b=document.getElementById(s.dataset.go);
+ b.classList.remove('shut');sync(b);
+ b.querySelectorAll(':scope>.kids>.br').forEach(k=>{if(k.querySelector(':scope>.kids')){k.classList.remove('shut');sync(k)}});
+ document.getElementById('mapband').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ b.querySelector('.n').focus({preventScroll:true});
+});
+
+const q=document.getElementById('q'),qn=document.getElementById('qn');
+q.addEventListener('input',()=>{
+ const v=q.value.trim().toLowerCase();
+ tree.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));
+ if(!v){qn.textContent='';return}
+ let c=0;
+ tree.querySelectorAll('.n').forEach(n=>{if(n.dataset.s.includes(v)){c++;n.classList.add('hit');let b=n.parentElement.parentElement.closest('.br');while(b){b.classList.remove('shut');sync(b);b=b.parentElement.closest('.br')}}});
+ qn.textContent=c?`找到 ${c} 处`:'没有找到';
+});
+}
+</script>
+</body>
+</html>
