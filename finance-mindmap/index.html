@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>金融原理 T8–T11 思维导图</title>
-<meta name="claude:search" content="An interactive mind map that connects four finance topics: risk and return, CAPM, cost of capital and capital structure. Each topic includes notes taken from the lecture annotations. Click branches to collapse or expand them, or search for a formula. Cross-topic links, a worked example that uses three topics, common mistakes and an answer key for the class examples follow, laid out as a stone-and-brick study sheet. Also known as a concept map, revision map or corporate-finance cheat sheet.">
+<meta name="claude:search" content="An interactive mind map that connects four finance topics: risk and return, CAPM, cost of capital and capital structure. It opens with six first principles that every formula is derived from, plus a note-card summary. Each topic includes notes taken from the lecture annotations. Click branches to collapse or expand them, or search for a formula. Cross-topic links, a worked example that uses three topics, common mistakes and an answer key for the class examples and final review problems follow, laid out as a stone-and-brick study sheet. Also known as a concept map, revision map or corporate-finance cheat sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -83,6 +83,33 @@ input#q{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px 
 .keys td:last-child{font-weight:600;white-space:nowrap}
 .keys td small{display:block;font-weight:400;color:var(--mut);font-size:13.5px;white-space:normal}
 @media(max-width:600px){.keys td:last-child{white-space:normal}}
+/* principles */
+.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin-top:22px}
+.pr{background:var(--pan);border:1.5px solid var(--ink);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.pr .no{font-weight:700;color:var(--br);font-size:15px}
+.pr h3{font-size:20px;margin:0}
+.pr .why{font-size:15.5px;margin:0}
+.pr .core{background:var(--brs);padding:9px 12px;font-style:italic;font-size:15.5px;overflow-x:auto}
+.pr ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.pr li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pr li i{font-style:italic}
+.pr li span{display:block;color:var(--mut);font-size:14px}
+.pr .so{font-size:15px;margin:0;font-weight:600}
+.lad{display:grid;gap:6px;margin:4px 0}
+.lad div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.lad b{display:block;height:22px;background:var(--ink);color:var(--headt);font-size:13px;line-height:22px;padding-left:6px;white-space:nowrap}
+.lad .hi b{background:var(--br);color:#fff}
+.pie{display:grid;gap:8px;margin:4px 0}
+.pie>div{font-size:14px}
+.pie .bar{display:flex;height:30px;margin-top:3px;font-size:13px;line-height:30px;color:#fff}
+.pie .bar span{padding-left:6px;white-space:nowrap;overflow:hidden}
+.pie .d{background:#5b5650}.pie .e{background:var(--ink);color:var(--headt)}.pie .g{background:var(--br)}
+.card .eqs{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.card .eqs li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.card .eqs li:last-child{border-bottom:0}
+.card .eqs i{font-style:italic}
+.exam{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 0;padding:12px 14px;background:var(--brs);font-size:15px}
+.exam b{color:var(--br)}
 @media(max-width:640px){
  .map{padding:14px 12px}
  .br{display:block}
@@ -127,8 +154,8 @@ ul.err b{color:var(--br)}
 
 <section class="band">
  <div class="wrap">
-  <h1>T8–T11 其实只回答一个问题：<br>折现率 r 从哪里来？</h1>
-  <p class="lead">NPV = CF<sub>0</sub> + Σ CF<sub>t</sub> / (1+r)<sup>t</sup>。T7 算出现金流，<b>T8–T11 一步步把 r 算出来</b>：先说明风险为什么要有回报，再给风险定价，再算公司的资本成本，最后选出让资本成本最低的负债比例。</p>
+  <h1>T8–T11 只回答一个问题：<br>r<sub>WACC</sub> 从哪里来，融资能改变它吗？</h1>
+  <p class="lead">V<sub>0</sub> = Σ FCF<sub>t</sub> / (1+r<sub>WACC</sub>)<sup>t</sup>。T7 算出现金流，<b>T8–T11 一步步把分母里的 r 算出来</b>：先说明风险为什么要有回报，再给风险定价，再把各类投资者的要求合成一个折现率，最后看改变负债比例能不能让它变低。</p>
   <div class="chain" id="chain">
    <button class="st" data-go="t8"><span class="tn">T8 · 风险与收益</span><span class="tt">风险要补偿</span><span class="q">投资者厌恶风险，所以要风险溢价。但只有系统风险才会得到补偿。</span><span class="k m">要求回报 = r<sub>f</sub> + 风险溢价</span><span class="ar">用什么衡量系统风险？→</span></button>
    <button class="st" data-go="t9"><span class="tn">T9 · CAPM</span><span class="tt">给风险定价</span><span class="q">用 β 衡量系统风险的“量”，用 MRP 作风险的“价格”。</span><span class="k m">E(R<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub>[E(R<sub>M</sub>) − r<sub>f</sub>]</span><span class="ar">得到股权成本 r<sub>E</sub> →</span></button>
@@ -136,6 +163,129 @@ ul.err b{color:var(--br)}
    <button class="st" data-go="t11"><span class="tn">T11 · 资本结构</span><span class="tt">选最优 D/E</span><span class="q">税盾带来价值，困境成本吃掉价值，两者平衡处最好。</span><span class="k m">V<sub>L</sub> = V<sub>U</sub> + PV(税盾) − PV(困境成本)</span><span class="ar">WACC 最低 ⇔ 公司价值最大</span></button>
   </div>
   <p class="loop"><b>↺</b><span>反馈回路：T11 调整 D/E 时，股东风险跟着变（β<sub>E</sub> 和 r<sub>E</sub> 都上升），所以 T10 的 WACC 不是固定的。这正是 T10 的去杠杆、再加杠杆和 T11 的 MM II 共同讲的一件事。</span></p>
+ </div>
+</section>
+
+<section class="band alt" id="base">
+ <div class="wrap">
+  <h2>底层逻辑：所有公式都从六条原理长出来</h2>
+  <p>把 T8–T11 拆到最底层，只剩六条原理。每个公式都是其中一两条的直接推论，所以真正要记的东西比看上去少得多。</p>
+  <div class="prs">
+   <div class="pr">
+    <span class="no">原理 1</span>
+    <h3>价值 = 未来现金流的现值</h3>
+    <div class="core">价格 = Σ CF<sub>t</sub> / (1+r)<sup>t</sup></div>
+    <p class="why">价格和 r 是同一个等式的两边：知道 r 可以算价格，知道价格就能反推 r。所谓“资本成本”，就是让现值正好等于市场价格的那个 r。</p>
+    <ul>
+     <li><i>r<sub>pfd</sub> = Div/P</i><span>优先股是永续年金：P = Div/r，移项</span></li>
+     <li><i>r<sub>E</sub> = Div<sub>1</sub>/P<sub>0</sub> + g</i><span>股利增长模型：P<sub>0</sub> = Div<sub>1</sub>/(r − g)，移项</span></li>
+     <li><i>r<sub>D</sub> = YTM</i><span>让债券现金流现值等于债券价格的 r</span></li>
+     <li><i>E(R) = (Div<sub>1</sub> + P<sub>1</sub>)/P<sub>0</sub> − 1</i><span>只看一期的同一件事</span></li>
+     <li><i>V<sub>U</sub> = FCF/r<sub>U</sub>；PV(税盾) = T·D；PV(困境) = 每年少的 FCF ÷ r</i><span>都是永续年金</span></li>
+    </ul>
+   </div>
+   <div class="pr">
+    <span class="no">原理 2</span>
+    <h3>投资者厌恶风险</h3>
+    <div class="core">要求回报 = r<sub>f</sub> + 风险溢价</div>
+    <p class="why">期望相同的两样东西，风险高的那个只能卖得更便宜；由原理 1，价格低就是预期回报高。所以越晚拿到钱、越不确定的一方，要求回报越高：</p>
+    <div class="lad" aria-label="Disney 例子中的回报阶梯">
+     <div><span>无风险 r<sub>f</sub></span><b style="width:45%">4.98%</b></div>
+     <div><span>债权人 r<sub>D</sub></span><b style="width:56%">6.22%</b></div>
+     <div class="hi"><span>整个公司 WACC</span><b style="width:88%">9.7%</b></div>
+     <div><span>股东 r<sub>E</sub></span><b style="width:100%">11.03%</b></div>
+    </div>
+    <p class="why" style="font-size:14px;color:var(--mut)">数字来自课上的 Disney 例子。债权人先拿钱、金额固定，所以风险最低；股东拿剩下的，所以风险最高。WACC 是两者按市值加权的结果，夹在中间。</p>
+   </div>
+   <div class="pr">
+    <span class="no">原理 3</span>
+    <h3>组合的风险不是风险的加权平均</h3>
+    <div class="core">Var(R<sub>p</sub>) = Σ<sub>i</sub>Σ<sub>j</sub> w<sub>i</sub>w<sub>j</sub>Cov(R<sub>i</sub>,R<sub>j</sub>)</div>
+    <p class="why">只要相关系数小于 1，组合波动就小于各自波动的加权平均。股票越多，每只股票“自己的”方差越无关紧要，剩下的只有它和其他所有股票（市场）一起动的部分。这部分分散不掉，所以只有它需要补偿。</p>
+    <ul>
+     <li><i>w<sub>1</sub>²σ<sub>1</sub>² + w<sub>2</sub>²σ<sub>2</sub>² + 2w<sub>1</sub>w<sub>2</sub>ρσ<sub>1</sub>σ<sub>2</sub></i><span>两只股票时的展开</span></li>
+     <li><i>β = Cov(R<sub>i</sub>,R<sub>M</sub>)/Var(R<sub>M</sub>) = ρσ<sub>i</sub>/σ<sub>M</sub></i><span>一只股票对市场组合风险的贡献，以市场本身为单位</span></li>
+     <li>复习题 1：A 与 C 的 ρ 只有 0.1<span>不用算就知道 A+C 比 A+B 稳；算出来 18.84%，比单独持有 A（20%）还低</span></li>
+    </ul>
+   </div>
+   <div class="pr">
+    <span class="no">原理 4</span>
+    <h3>同样的风险，同样的价格</h3>
+    <div class="core">风险相同而回报不同 → 买便宜的、卖贵的，直到相等</div>
+    <p class="why">市场里不能长期存在“白捡的便宜”。这一条用在风险上得到 CAPM，用在资本结构上得到 MM I。</p>
+    <ul>
+     <li><i>(E(R<sub>i</sub>) − r<sub>f</sub>)/β<sub>i</sub> = E(R<sub>M</sub>) − r<sub>f</sub></i><span>每单位系统风险的回报必须处处相等；移项就是 CAPM</span></li>
+     <li>SML 上方的证券会被买入<span>收益偏高说明价格偏低（低估），买的人多了价格涨、收益降，回到线上</span></li>
+     <li><i>V<sub>L</sub> = V<sub>U</sub></i>（无税时）<span>同一块披萨，换个切法不会变大</span></li>
+    </ul>
+   </div>
+   <div class="pr">
+    <span class="no">原理 5</span>
+    <h3>整体 = 部分按市值加权</h3>
+    <div class="core">公司资产 = 债 + 股，所以 资产的 X = D/V·债的 X + E/V·股的 X</div>
+    <p class="why">X 可以是回报，也可以是 β。同一个等式换个方向移项，就是课上的几个“新公式”。</p>
+    <ul>
+     <li><i>E(R<sub>p</sub>) = Σ w E(R)；β<sub>p</sub> = Σ w β</i><span>组合也是“部分之和”</span></li>
+     <li><i>β<sub>A</sub> = D/V·β<sub>D</sub> + E/V·β<sub>E</sub></i> → <i>β<sub>E</sub> = β<sub>A</sub>(1 + D/E)</i><span>设 β<sub>D</sub> = 0 后两边乘 V/E：去杠杆、再加杠杆</span></li>
+     <li><i>r<sub>U</sub> = D/V·r<sub>D</sub> + E/V·r<sub>E</sub></i> → <i>r<sub>E</sub> = r<sub>U</sub> + D/E·(r<sub>U</sub> − r<sub>D</sub>)</i><span>同样移项，就是无税的 MM II</span></li>
+     <li><i>WACC = E/V·r<sub>E</sub> + D/V·r<sub>D</sub>(1 − T)</i><span>还是加权平均，只是把税盾放进 r<sub>D</sub></span></li>
+    </ul>
+   </div>
+   <div class="pr">
+    <span class="no">原理 6</span>
+    <h3>蛋糕不只分给投资者</h3>
+    <div class="core">公司价值 = 留给债权人和股东的那部分</div>
+    <p class="why">每年的利润还要分给政府（税），负债太多时还会被律师、流失的客户和贱卖资产吃掉一块。资本结构影响价值，只是因为它改变了这些“外人”拿走多少。</p>
+    <div class="pie" aria-label="EBIT 1000 的分配">
+     <div>无负债，EBIT 1000<div class="bar"><span class="e" style="width:75%">股东 750</span><span class="g" style="width:25%">税 250</span></div></div>
+     <div>借 400 的利息后<div class="bar"><span class="d" style="width:40%">债 400</span><span class="e" style="width:45%">股东 450</span><span class="g" style="width:15%">税 150</span></div></div>
+    </div>
+    <ul>
+     <li>没有税，也没有困境成本<span>外人拿 0，怎么切都一样：MM I</span></li>
+     <li>有税<span>利息在税前扣，政府少拿 T × 利息，投资者多拿 100：<i>V<sub>L</sub> = V<sub>U</sub> + T·D</i></span></li>
+     <li>有税 + 困境成本<span>负债太多时外人那块又变大：<i>V<sub>L</sub> = V<sub>U</sub> + T·D − PV(困境)</i></span></li>
+    </ul>
+    <p class="so">最优 D* 就是让“政府 + 困境”拿走的总和最小的负债水平。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="card">
+ <div class="wrap">
+  <h2>5×8 笔记卡：真正需要写的只有这些</h2>
+  <p>期末允许带一张手写的 5×8 卡片（正反面）。按上面的原理，其余公式都能现场推出来，卡上写这些就够了。</p>
+  <div class="grid">
+   <div class="card">
+    <h3>收益与风险（T8–T9）</h3>
+    <ul class="eqs">
+     <li><i>R = (Div<sub>1</sub> + P<sub>1</sub> − P<sub>0</sub>)/P<sub>0</sub></i>；算术平均；几何平均 <i>[Π(1+R<sub>t</sub>)]<sup>1/T</sup> − 1</i></li>
+     <li><i>Var = Σ(R − R̄)²/(T − 1)</i>，SD = √Var</li>
+     <li><i>Var(R<sub>p</sub>) = w<sub>1</sub>²σ<sub>1</sub>² + w<sub>2</sub>²σ<sub>2</sub>² + 2w<sub>1</sub>w<sub>2</sub>ρσ<sub>1</sub>σ<sub>2</sub></i></li>
+     <li><i>β = ρσ<sub>i</sub>/σ<sub>M</sub></i>；<i>β<sub>p</sub> = Σwβ</i></li>
+     <li><i>E(R) = r<sub>f</sub> + β[E(R<sub>M</sub>) − r<sub>f</sub>]</i></li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>资本成本与结构（T10–T11）</h3>
+    <ul class="eqs">
+     <li><i>r<sub>E</sub> = Div<sub>1</sub>/P<sub>0</sub> + g</i>；<i>r<sub>pfd</sub> = Div/P</i>；r<sub>D</sub> = YTM</li>
+     <li><i>WACC = E/V·r<sub>E</sub> + P/V·r<sub>pfd</sub> + D/V·r<sub>D</sub>(1 − T)</i></li>
+     <li><i>β<sub>A</sub> = β<sub>E</sub>/(1 + D/E)</i>，再加杠杆 <i>β<sub>E</sub> = β<sub>A</sub>(1 + D/E)</i></li>
+     <li><i>r<sub>E</sub> = r<sub>U</sub> + D/E(r<sub>U</sub> − r<sub>D</sub>)</i>；含税多乘 (1 − T)</li>
+     <li><i>V<sub>U</sub> = FCF/r<sub>U</sub></i>；<i>V<sub>L</sub> = V<sub>U</sub> + T·D − PV(困境)</i></li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>计算器步骤</h3>
+    <ul class="eqs">
+     <li>均值、标准差：2ND DATA 输入 → 2ND STAT 读 X̄ 和 Sx；方差 = (Sx/100)²</li>
+     <li>YTM：N、PV（负数）、PMT、FV → CPT I/Y；半年付息 N×2、PMT÷2，结果×2</li>
+     <li>只知道 D/E 时：设 E = 1、D = D/E，D/V = (D/E)/(1 + D/E)</li>
+     <li>只知道 D/V 时：D/E = (D/V)/(1 − D/V)，例如 25%/75%</li>
+    </ul>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -240,7 +390,8 @@ ul.err b{color:var(--br)}
      <li><b>T10</b> 股利增长模型用 <b>Div<sub>1</sub></b> = Div<sub>0</sub>(1+g)。</li>
      <li><b>T10</b> 权重用 <b>市场价值</b>（股价 × 股数），不是账面价值。</li>
      <li><b>T10</b> 去杠杆用同行自己的 D/E，再加杠杆用目标公司的 D/E。</li>
-     <li><b>T11</b> 有税时 MM II 多一个 (1−T<sub>C</sub>)；V<sub>L</sub> = V<sub>U</sub> + T<sub>C</sub>D 只适用于永续债务。</li>
+     <li><b>T11</b> 有税时 MM II 是 (1−T<sub>C</sub>)·D/E·(r<sub>U</sub>−r<sub>D</sub>) 三项相乘，D/E 别漏；V<sub>L</sub> = V<sub>U</sub> + T<sub>C</sub>D 只适用于永续债务。</li>
+     <li><b>T10</b> 题目给的是 D/V（如 25% 债、75% 股）时，去杠杆要先换成 D/E = 25/75。</li>
     </ul>
    </div>
   </div>
@@ -251,7 +402,27 @@ ul.err b{color:var(--br)}
  <div class="wrap">
   <h2>课堂例题答案速查</h2>
   <p>来自课件上的手写解答，并逐题重新验算过。复习时可以先遮住右栏自己算。</p>
+  <div class="exam"><span><b>期末</b> 12 月 15 日（周二）10:30–12:30，LGRAC</span><span>T8–T11；12 道选择 + 5 道简答（写过程有部分分）</span><span>闭卷；可带金融计算器和科学计算器各一台，以及一张手写 5×8 卡片</span></div>
   <div class="keys">
+   <div class="card">
+    <h3>期末复习课 6 道题</h3>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>题目</th><th>答案</th></tr></thead>
+     <tbody>
+      <tr><td>1a. A 配 B（ρ 0.5）还是 A 配 C（ρ 0.1）更稳</td><td>A + C<small>波动相同，相关系数更低</small></td></tr>
+      <tr><td>1b. 50% A + 50% C 的波动</td><td>18.84%<small>方差 0.0355，低于单独持有 A 的 20%</small></td></tr>
+      <tr><td>2a. Stock A 的 β（E(R) 11%，R<sub>M</sub> 8%，r<sub>f</sub> 3%）</td><td>1.6</td></tr>
+      <tr><td>2b. $400k（β 1.2）+ $100k Stock A</td><td>9.4%<small>两种方法：80%×9% + 20%×11%，或 β<sub>p</sub> 1.28 代入 CAPM</small></td></tr>
+      <tr><td>3. 风电项目的可比公司</td><td>B. WindCo</td></tr>
+      <tr><td>4a. 项目 β<sub>E</sub></td><td>1.75<small>β<sub>A</sub> = 1.4/(1 + 25/75) = 1.05，再乘 (1 + 40/60)</small></td></tr>
+      <tr><td>4b. 项目 r<sub>E</sub></td><td>12.75%</td></tr>
+      <tr><td>4c. 税前 r<sub>D</sub></td><td>6%<small>N 5，PV −957.88，PMT 50，FV 1000</small></td></tr>
+      <tr><td>4d. 项目 WACC</td><td>9.45%<small>60% × 12.75% + 40% × 6% × 0.75</small></td></tr>
+      <tr><td>5. Midnight 加杠杆后的 r<sub>E</sub></td><td>B. 14.16%<small>11.4% + 0.75 × 0.8 × (11.4% − 6.8%)</small></td></tr>
+      <tr><td>6. Clearwater：V<sub>U</sub>；V<sub>L</sub></td><td>$500m；$542m<small>45/9%；500 + 21% × 200</small></td></tr>
+     </tbody>
+    </table></div>
+   </div>
    <div class="card">
     <h3>T8 风险与收益</h3>
     <div class="scroll"><table class="stack">
@@ -340,7 +511,7 @@ ul.err b{color:var(--br)}
 
 <section class="band alt">
  <div class="wrap">
-  <p class="foot">内容整理自 FIN 2000 Topic 8–11 课件的印刷文字和手写批注。答案都重新验算过。</p>
+  <p class="foot">内容整理自 FIN 2000 Topic 8–11 课件和期末复习课的印刷文字与手写批注。答案都重新验算过。</p>
  </div>
 </section>
 
@@ -371,7 +542,7 @@ const data=N('折现率 r',{d:'= 要求回报 = 期望回报 = 资本成本',f:'
   N('组合风险',{c:[
    N('标准差不能按权重平均',{a:'West Air 和 Texas Oil 各 50%：单只波动都是 13.4%，组合只有 5.08%'}),
    N('两资产组合方差',{f:'w₁²σ₁² + w₂²σ₂² + 2w₁w₂·Corr·σ₁σ₂',a:'最后一项（含 Corr）就是分散化的来源：Corr 越低，组合风险越小'}),
-   N('相关系数',{f:'Corr = Cov(Rᵢ,Rⱼ)/(SDᵢ·SDⱼ)',d:'介于 −1 和 1 之间'}),
+   N('相关系数',{f:'Corr = Cov(Rᵢ,Rⱼ)/(SDᵢ·SDⱼ)',d:'介于 −1 和 1 之间',a:'复习题 1：波动相同时，不用计算就能判断 Corr 更低的组合更稳'}),
    N('多只股票的组合',{d:'把组合当成一只“大股票”：先算每期组合收益，再照单只股票算均值和方差'}),
    N('充分分散的组合',{d:'总风险 ≈ 系统风险',x:'↔ T8 风险分解'})]}),
   N('β：衡量系统风险',{k:1,c:[
@@ -399,7 +570,7 @@ const data=N('折现率 r',{d:'= 要求回报 = 期望回报 = 资本成本',f:'
    N('两种方法假设不同',{d:'CAPM 假设 β 和 MRP 准确；股利增长模型假设股利和增长率准确且 g 不变。结果不必一致'})]}),
   N('债务成本 r_D',{c:[
    N('用现有债券的 YTM',{d:'不是票面利率',a:'计算器：N = 剩余期数，PV = −价格，PMT = 票息，FV = 1000，求 I/Y。半年付息时 N × 2、PMT ÷ 2，结果再 × 2'}),
-   N('没有 YTM 时看信用评级',{a:'r_D = rf + 同评级债券的信用利差，例如 5% + 0.64% = 5.64%'}),
+   N('没有 YTM 时看信用评级',{a:'r_D = rf + 信用利差（复习课再次强调），例如 5% + 0.64% = 5.64%'}),
    N('刚按面值发行的新债',{a:'按面值发行时 YTM = 新票面利率（Growth Co. 用 6.5%，不是旧债的 6%）'}),
    N('税后成本',{f:'r_D(1 − T_C)',d:'利息可以抵税，股利不行',a:'r_D 是税前成本，r_D(1 − T) 是“实际”成本',x:'↔ T11 利息税盾'})]}),
   N('优先股成本',{f:'r_pfd = Div_pfd/P_pfd',d:'按永续年金计算'}),
@@ -412,7 +583,7 @@ const data=N('折现率 r',{d:'= 要求回报 = 期望回报 = 资本成本',f:'
   N('项目资本成本',{c:[
    N('只用一个折现率会出错',{d:'高风险部门会接受坏项目，低风险部门会拒绝好项目',a:'每个项目要和自己部门的 r 比，不是和公司的 12.74% 比'}),
    N('Pure-play 方法',{k:1,c:[
-    N('① 找可比公司',{d:'只做单一业务、经营风险相近的上市公司'}),
+    N('① 找可比公司',{d:'只做单一业务、经营风险相近的上市公司',a:'复习题 3：零售公司做风电项目，要选只做风电的 WindCo，而不是 D/E 相同的零售公司。杠杆可以调整，业务风险不能'}),
     N('② 去杠杆',{f:'β_A = β_E/(1 + D/E)',d:'用可比公司自己的 D/E，再取平均',a:'β_A 叫 unlevered beta，β_E 叫 levered beta'}),
     N('③ 再加杠杆',{f:'β_E = β_A(1 + D/E)',d:'用目标公司的 D/E'}),
     N('④ 用 CAPM 算 r_E，再算 WACC',{x:'↔ T9'})]}),
