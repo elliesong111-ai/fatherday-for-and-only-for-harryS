@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>金融原理 T8–T11 思维导图</title>
-<meta name="claude:search" content="An interactive mind map that connects four finance topics: risk and return, CAPM, cost of capital and capital structure. Click branches to expand or collapse them, or search for a formula. Cross-topic links, a worked example that uses all four topics and a list of common mistakes follow, laid out as a stone-and-brick study sheet. Also known as a concept map, revision map or corporate-finance cheat sheet.">
+<meta name="claude:search" content="An interactive mind map that connects four finance topics: risk and return, CAPM, cost of capital and capital structure. Each topic includes notes taken from the lecture annotations. Click branches to collapse or expand them, or search for a formula. Cross-topic links, a worked example that uses three topics, common mistakes and an answer key for the class examples follow, laid out as a stone-and-brick study sheet. Also known as a concept map, revision map or corporate-finance cheat sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +71,18 @@ input#q{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px 
 .n.top .d{color:inherit;opacity:.75}
 .n.k{background:var(--brs);border-color:var(--br)}
 .n.hit{outline:3px solid var(--br);outline-offset:1px}
+.n .a{display:block;margin-top:6px;padding-top:5px;border-top:1px dashed var(--br);font-size:14px;color:var(--ink)}
+.n .a::before{content:"批注 · ";font-weight:700;color:var(--br)}
+.n.root .a,.n.top .a{color:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mut);margin-top:4px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1.5px solid var(--line);background:var(--pan)}
+.legend .lk::before{background:var(--brs);border-color:var(--br)}
+.legend .la::before{border:0;border-top:1.5px dashed var(--br);height:0;vertical-align:4px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px;margin-top:20px}
+.keys .card{padding:16px 18px}
+.keys td:last-child{font-weight:600;white-space:nowrap}
+.keys td small{display:block;font-weight:400;color:var(--mut);font-size:13.5px;white-space:normal}
+@media(max-width:600px){.keys td:last-child{white-space:normal}}
 @media(max-width:640px){
  .map{padding:14px 12px}
  .br{display:block}
@@ -130,7 +142,8 @@ ul.err b{color:var(--br)}
 <section class="band alt" id="mapband">
  <div class="wrap">
   <h2>思维导图</h2>
-  <p>点有黑框的节点可以展开或收起，点上方四个色块会跳到对应章节。浅红色节点是每章的核心结论，红字 “↔” 标出和别的章节的连接点。</p>
+  <p>默认全部展开。点有黑框的节点可以收起或展开，点上方四个色块会跳到对应章节。红字 “↔” 标出和别的章节的连接点。</p>
+  <div class="legend"><span class="lk">每章核心结论</span><span class="la">课堂手写批注里的重点</span></div>
   <div class="tools">
    <button class="b" id="all">全部展开</button>
    <button class="b" id="trunk">只看主干</button>
@@ -185,6 +198,18 @@ ul.err b{color:var(--br)}
     <p>T10 说 WACC 只在三个条件下可用：项目风险等于公司平均风险、D/E 保持不变、杠杆主要通过税盾影响价值。</p>
     <p>项目风险不同时，用 pure-play 方法；D/E 变化时，用 T11 的 MM 和权衡理论。只有在无税的完美市场里，WACC 才真的不随杠杆改变（= r<sub>U</sub>）。</p>
    </div>
+   <div class="card">
+    <h3>T10 的去杠杆练习题，已经提前算出了 T11 的结论</h3>
+    <p>同一家公司把 D/E 从 0.33 提高到 0.67（税率 30%）：</p>
+    <div class="scroll"><table>
+     <thead><tr><th>D/E</th><th>β<sub>E</sub></th><th>r<sub>E</sub></th><th>WACC</th></tr></thead>
+     <tbody>
+      <tr><td>0.33</td><td>1.25</td><td>11.25%</td><td>8.88%</td></tr>
+      <tr><td>0.67</td><td>1.56</td><td>13.44%</td><td>8.76%</td></tr>
+     </tbody>
+    </table></div>
+    <p style="margin-top:10px">股东风险和要求回报都上升了，但 WACC 反而下降：这就是 T11 情景 2 讲的税盾效应。</p>
+   </div>
   </div>
  </div>
 </section>
@@ -202,7 +227,6 @@ ul.err b{color:var(--br)}
      <div class="sp"><span class="tg">T10 WACC</span><span>D/V = 0.22/1.22 ≈ 0.18，E/V ≈ 0.82<span class="w">0.18 × 7% × (1−0.3) + 0.82 × 7.78%</span></span><span class="rs">WACC ≈ 7.26%</span></div>
      <div class="sp"><span class="tg">T11 视角</span><span>如果 Miller 提高 D/E，β<sub>E</sub> 和 r<sub>E</sub> 上升（MM II），税盾让 WACC 下降；但负债过多时困境成本会把 WACC 推回去。</span><span class="rs">找 D*</span></div>
     </div>
-    <p class="foot" style="margin-top:10px">T11 的 Old School 例题也可以这样验算：V<sub>U</sub> = 9000 × 0.65 / 17% ≈ $34,412；发行 D = $17,206 后，V<sub>L</sub> ≈ $40,434，r<sub>E</sub> ≈ 20.37%，WACC ≈ 14.47%（低于 r<sub>U</sub> = 17%）。</p>
    </div>
    <div>
     <h2>易错点</h2>
@@ -223,91 +247,196 @@ ul.err b{color:var(--br)}
  </div>
 </section>
 
-<section class="band">
+<section class="band" id="answers">
  <div class="wrap">
-  <p class="foot">内容整理自 FIN 2000 Topic 8–11 课件的印刷文字。课件上的手写批注没有读取；例题数值是按课件条件重新计算的。</p>
+  <h2>课堂例题答案速查</h2>
+  <p>来自课件上的手写解答，并逐题重新验算过。复习时可以先遮住右栏自己算。</p>
+  <div class="keys">
+   <div class="card">
+    <h3>T8 风险与收益</h3>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>题目</th><th>答案</th></tr></thead>
+     <tbody>
+      <tr><td>赌局 I 和赌局 II 的期望值</td><td>都是 $15,000<small>期望一样，II 风险更大</small></td></tr>
+      <tr><td>$10 买入，分红 $0.5，$11 卖出</td><td>15%<small>股息 5% + 资本利得 10%</small></td></tr>
+      <tr><td>S&amp;P 2005–09 算术平均</td><td>3.14%</td></tr>
+      <tr><td>S&amp;P 2005–09 几何平均；$100 到 2009 年末</td><td>0.42%；$102.13</td></tr>
+      <tr><td>S&amp;P 2005–09 方差、标准差</td><td>0.0581；24.11%</td></tr>
+      <tr><td>BFI 期望收益</td><td>10%<small>25%×40% + 50%×10% + 25%×(−20%)</small></td></tr>
+      <tr><td>Cisco、Tesla 期望收益</td><td>9.9%；17.7%<small>衰退概率 = 0.2</small></td></tr>
+      <tr><td>练习 18：−4%、28%、12%、4%</td><td>10%；0.0187；13.66%<small>均值；方差；标准差</small></td></tr>
+      <tr><td>历史风险溢价（相对国库券 6%）</td><td>国债 2.28%；股票 7.34%</td></tr>
+      <tr><td>练习 25：股票 A、B 与等权组合</td><td>A、B 各 1%、4.2%；组合 1%、0%<small>期望收益、标准差</small></td></tr>
+     </tbody>
+    </table></div>
+   </div>
+   <div class="card">
+    <h3>T9 CAPM</h3>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>题目</th><th>答案</th></tr></thead>
+     <tbody>
+      <tr><td>例 1：$15,000 投四只股票</td><td>15.41%<small>权重 13.3%、20%、26.7%、40%</small></td></tr>
+      <tr><td>练习 1：$70,000 投三只股票</td><td>16.26%<small>权重 20%、42.9%、37.1%</small></td></tr>
+      <tr><td>West Air + Texas Oil 各 50%</td><td>均值 10%，波动 5.08%<small>单只都是 13.4%</small></td></tr>
+      <tr><td>Microsoft + Starbucks 等权</td><td>16.88%<small>方差 0.02848；ρ = 0.29</small></td></tr>
+      <tr><td>3M 的 β</td><td>0.69<small>22% × 0.5 / 16%</small></td></tr>
+      <tr><td>练习 2：ATP 的 β</td><td>1.41<small>68% × 0.91 / 44%</small></td></tr>
+      <tr><td>Amazon vs Walmart</td><td>Walmart 总风险大；Amazon 系统风险大、期望收益高</td></tr>
+      <tr><td>例 1 的组合 β；练习 3 的组合 β</td><td>1.947；0.95</td></tr>
+      <tr><td>资产 A 的回报风险比</td><td>7.5%<small>(20% − 8%) / 1.6</small></td></tr>
+      <tr><td>McDonald's：MRP 和期望收益</td><td>6%；7.18%</td></tr>
+      <tr><td>练习 4：Johnson &amp; Johnson</td><td>8.5%</td></tr>
+      <tr><td>练习 5：$100 → $117 + $1 股利</td><td>E(R) = 18%，β = 2.25</td></tr>
+      <tr><td>练习 6：60% Autodesk + 40% Costco</td><td>13.43%<small>β<sub>p</sub> = 1.572；两种方法结果相同</small></td></tr>
+      <tr><td>例 8：β = 1.5，r<sub>f</sub> 4%，R<sub>M</sub> 12%</td><td>16%；8%；13.6%<small>要求回报；回报风险比；40/60 组合</small></td></tr>
+      <tr><td>BAS（β = −0.3）</td><td>2.2%</td></tr>
+      <tr><td>Disney 股权成本</td><td>11.03%<small>4.98% + 1.43 × 4.23%</small></td></tr>
+     </tbody>
+    </table></div>
+   </div>
+   <div class="card">
+    <h3>T10 资本成本</h3>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>题目</th><th>答案</th></tr></thead>
+     <tbody>
+      <tr><td>AT&amp;T 股权成本</td><td>6.6%</td></tr>
+      <tr><td>Greater States（CDGM）</td><td>13.07%<small>Div<sub>1</sub> = 4 × 1.06 = 4.24</small></td></tr>
+      <tr><td>Alpha Air：CAPM；CDGM</td><td>14.4%；15.2%</td></tr>
+      <tr><td>General Tool 债务成本</td><td>7.37%<small>N = 22，PV = −960，PMT = 70，FV = 1000</small></td></tr>
+      <tr><td>Avicorp 税前；税后（40%）</td><td>7.2%；4.3%<small>半年期 3.6% × 2</small></td></tr>
+      <tr><td>Dewyco 优先股</td><td>8%</td></tr>
+      <tr><td>MV Corp 权重（债、股、优先股）</td><td>23.8%、71.4%、4.8%</td></tr>
+      <tr><td>B.B. Lean 的 WACC</td><td>12.54%<small>r<sub>E</sub> 13.18%，税后 r<sub>D</sub> 8.69%，E/V 85.76%</small></td></tr>
+      <tr><td>AllCity 的 WACC</td><td>7.48%<small>r<sub>E</sub> 9.7%，r<sub>pfd</sub> 8.33%</small></td></tr>
+      <tr><td>Disney 的 WACC</td><td>9.7%<small>r<sub>D</sub> 6.22%，E $205.39B，D $47.89B，D/V 18.9%（批注写的 19.7% 应为 18.9%，结果不变）</small></td></tr>
+      <tr><td>电子部门 15%；铁路部门 10%</td><td>拒绝；接受<small>和部门自己的 16.92%、9.88% 比</small></td></tr>
+      <tr><td>Miller 的资本成本</td><td>7.26%<small>β<sub>A</sub> 0.57，β<sub>E</sub> 0.695，r<sub>E</sub> 7.78%</small></td></tr>
+      <tr><td>去杠杆练习：D/E 0.33；0.67</td><td>11.25%、8.88%；13.44%、8.76%<small>r<sub>E</sub>、WACC</small></td></tr>
+      <tr><td>Growth Co.（练习 17）</td><td>WACC 8.09%<small>r<sub>E</sub> 9%，r<sub>pfd</sub> 7.14%，r<sub>D</sub> 6.5%，权重 0.676、0.189、0.135</small></td></tr>
+     </tbody>
+    </table></div>
+   </div>
+   <div class="card">
+    <h3>T11 资本结构</h3>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>题目</th><th>答案</th></tr></thead>
+     <tbody>
+      <tr><td>例 1：Microsoft 加杠杆后的 r<sub>E</sub></td><td>9.37%<small>9.2% + 5/95 × (9.2% − 6%)</small></td></tr>
+      <tr><td>Hardmon：D/E 0.5；D/E 1.5</td><td>15%；18%</td></tr>
+      <tr><td>Pelamed：净利润；净利润 + 利息；无债净利润</td><td>150；275；243.75<small>差额 31.25 = 税盾</small></td></tr>
+      <tr><td>Milton：V<sub>U</sub>；V<sub>L</sub></td><td>$33.33m；$37.33m</td></tr>
+      <tr><td>练习 3：$20m 公司借 $2m</td><td>$20.5m</td></tr>
+      <tr><td>Old School：V<sub>U</sub>；V<sub>L</sub></td><td>$34,411.76；$40,433.82</td></tr>
+      <tr><td>Old School：r<sub>E</sub>；WACC</td><td>20.37%；14.47%<small>高于和低于 r<sub>U</sub> 17%</small></td></tr>
+      <tr><td>Optimal Inc. 最优负债</td><td>D* = $40m，V<sub>L</sub> = $106m<small>各档 100、104、106、105、100</small></td></tr>
+      <tr><td>Marpor：V<sub>U</sub>；V<sub>L</sub></td><td>$100m；$102.15m<small>r<sub>U</sub> 16%，税盾 8.4，困境成本 6.25</small></td></tr>
+      <tr><td>ABC Co.：V<sub>L</sub>；r<sub>E</sub>；WACC</td><td>$7,510,416.67；13.3%；10.6%</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <p class="foot">内容整理自 FIN 2000 Topic 8–11 课件的印刷文字和手写批注。答案都重新验算过。</p>
  </div>
 </section>
 
 <script>
 {
 const N=(t,o={})=>Object.assign({t},o);
-const data=N('折现率 r',{d:'= 要求回报 = 期望回报 = 资本成本',f:'NPV = CF₀ + Σ CFₜ/(1+r)ᵗ',cls:'root',c:[
+const data=N('折现率 r',{d:'= 要求回报 = 期望回报 = 资本成本',f:'NPV = CF₀ + Σ CFₜ/(1+r)ᵗ',cls:'root',a:'r 是投资者给钱时要求的回报，也是公司拿钱时付出的成本，所以是同一个数',c:[
  N('T8 风险与收益',{id:'t8',cls:'top',d:'风险为什么需要回报',c:[
-  N('风险厌恶',{d:'期望现金流相同时，选风险更低的',c:[
-   N('风险与收益的权衡',{f:'要求回报 = rf + 风险溢价',d:'rf 补偿时间价值，溢价补偿风险'})]}),
+  N('风险厌恶',{d:'期望现金流相同时，选风险更低的',a:'赌局 I 和赌局 II 的期望都是 $15,000，II 波动更大；要让人选 II，就得给更高回报',c:[
+   N('风险与收益的权衡',{f:'要求回报 = rf + 风险溢价',d:'rf 补偿时间价值，溢价补偿风险；投资者喜欢 E(r)，讨厌 σ'})]}),
   N('衡量收益',{c:[
    N('实现收益',{f:'R = (Div₁ + P₁ − P₀)/P₀',d:'= 股息收益率 + 资本利得收益率'}),
    N('算术平均',{f:'R̄ = (R₁+…+R_T)/T',d:'用来估计期望收益'}),
-   N('几何平均',{f:'[(1+R₁)…(1+R_T)]^(1/T) − 1',d:'买入持有的复合年收益'}),
-   N('期望收益',{f:'E(R) = Σ pᵢRᵢ',d:'按概率加权，不一定是真实会出现的结果'})]}),
+   N('几何平均',{f:'[(1+R₁)…(1+R_T)]^(1/T) − 1',d:'买入持有的复合年收益',a:'等价于 (1+R̄)ᵀ = (1+R₁)…(1+R_T)。S&P 2005–09 算术平均 3.14%，几何平均只有 0.42%：有大跌年份时两者差很多'}),
+   N('期望收益',{f:'E(R) = Σ pᵢRᵢ',d:'按概率加权，不一定是真实会出现的结果',a:'题目没给的概率用 1 减去其他概率，例如衰退 = 1 − 0.3 − 0.5 = 0.2'})]}),
   N('衡量风险',{c:[
    N('方差',{f:'Var = Σ(Rₜ − R̄)²/(T−1)',d:'注意除以 T−1'}),
    N('标准差（波动率）',{f:'SD = √Var',d:'衡量的是总风险'}),
-   N('美国历史数据 1977–2007',{d:'股票 13.34%/14.73%，国债 8.28%/5.65%，国库券 6.00%/0.94%（平均收益/标准差）'})]}),
+   N('用计算器算',{d:'BA II Plus：2ND DATA 逐个输入，2ND STAT 读出均值 X̄ 和 Sx',a:'方差 = (Sx ÷ 100)²，例如 Sx = 24.11 → 方差 0.0581'}),
+   N('美国历史数据 1977–2007',{d:'股票 13.34%/14.73%，国债 8.28%/5.65%，国库券 6.00%/0.94%（平均收益/标准差）',a:'国库券就是无风险资产。风险溢价 = 平均收益 − 6%：国债 2.28%，股票 7.34%'})]}),
   N('风险分解',{k:1,c:[
    N('非系统风险',{d:'公司或行业特有，可以通过组合分散'}),
    N('系统风险',{d:'利率、通胀、全球经济，无法分散'}),
-   N('只有系统风险被补偿',{k:1,d:'所以个股的标准差不能解释它的风险溢价',x:'↔ T9 用 β 衡量'})]})]}),
+   N('分散化的极端例子',{a:'股票 A、B 各自标准差 4.2%，但走势完全相反，等权组合标准差是 0%'}),
+   N('只有系统风险被补偿',{k:1,d:'个股的标准差越高，收益不一定越高，所以标准差不是风险溢价的好度量',x:'↔ T9 用 β 衡量'})]})]}),
  N('T9 CAPM',{id:'t9',cls:'top',d:'给系统风险定价',c:[
-  N('组合收益',{f:'E(Rp) = Σ wᵢE(Rᵢ)',d:'w = 投资额占比'}),
+  N('组合收益',{f:'E(Rp) = Σ wᵢE(Rᵢ)',a:'权重 = 该资产的市场价值 ÷ 整个组合的市场价值'}),
   N('组合风险',{c:[
-   N('标准差不能按权重平均',{d:'West Air 和 Texas Oil 各 50%：单只波动 13.4%，组合远低于此'}),
-   N('两资产组合方差',{f:'w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂'}),
-   N('相关系数 ρ',{d:'介于 −1 和 1 之间；越低，分散效果越好'}),
+   N('标准差不能按权重平均',{a:'West Air 和 Texas Oil 各 50%：单只波动都是 13.4%，组合只有 5.08%'}),
+   N('两资产组合方差',{f:'w₁²σ₁² + w₂²σ₂² + 2w₁w₂·Corr·σ₁σ₂',a:'最后一项（含 Corr）就是分散化的来源：Corr 越低，组合风险越小'}),
+   N('相关系数',{f:'Corr = Cov(Rᵢ,Rⱼ)/(SDᵢ·SDⱼ)',d:'介于 −1 和 1 之间'}),
+   N('多只股票的组合',{d:'把组合当成一只“大股票”：先算每期组合收益，再照单只股票算均值和方差'}),
    N('充分分散的组合',{d:'总风险 ≈ 系统风险',x:'↔ T8 风险分解'})]}),
   N('β：衡量系统风险',{k:1,c:[
-   N('市场组合',{d:'所有风险资产按市值组成；常用 S&P 500 代替；β = 1'}),
-   N('定义',{f:'β = Cov(Rᵢ,R_M)/Var(R_M) = ρσᵢ/σ_M',d:'市场涨 1% 时，股票平均涨 β%；无风险资产 β = 0'}),
-   N('组合 β',{f:'βp = Σ wᵢβᵢ'}),
-   N('总风险 vs 系统风险',{d:'Walmart 标准差 30%、β 0.65；Amazon 标准差 20%、β 1.38 → Amazon 要求回报更高'})]}),
+   N('市场组合',{d:'所有风险资产按市值组成；常用 S&P 500 代替'}),
+   N('定义',{f:'β = Cov(Rᵢ,R_M)/Var(R_M) = SDᵢ·Corr/SD_M',a:'β 就是股票收益对市场收益回归直线的斜率；点偏离直线的部分是可分散风险'}),
+   N('含义',{d:'市场涨 1% 时，股票平均涨 β%',a:'无风险资产 β = 0，市场组合 β = 1；β = 0.5 表示市场涨 1%，股票涨 0.5%'}),
+   N('组合 β',{f:'βp = Σ wᵢβᵢ',a:'和组合收益一样按权重平均'}),
+   N('总风险 vs 系统风险',{a:'Walmart 总风险更大（标准差 30%），Amazon 系统风险更大（β 1.38），所以 Amazon 期望收益更高'})]}),
   N('CAPM',{k:1,c:[
+   N('回报风险比',{f:'(E(Rᵢ) − rf)/βᵢ',d:'每单位系统风险得到的风险溢价，即风险的“价格”'}),
+   N('均衡时所有资产相等',{f:'(E(Rᵢ) − rf)/βᵢ = E(R_M) − rf',d:'如果 i 比 M 更划算，大家买 i、卖 M，i 价格上涨、收益下降，直到两边相等'}),
    N('公式',{k:1,f:'E(Rᵢ) = rf + βᵢ[E(R_M) − rf]',d:'rf 补偿时间价值；MRP 是风险的“价格”；β 是风险的“数量”'}),
-   N('推导：回报风险比相等',{f:'(E(Rᵢ) − rf)/βᵢ = E(R_M) − rf'}),
-   N('证券市场线 SML',{d:'E(R) 和 β 之间的直线，斜率 = MRP'}),
-   N('负 β 股票',{d:'BAS：4% − 0.3 × 6% = 2.2% < rf，相当于衰退保险'})]}),
+   N('证券市场线 SML',{d:'E(R) 和 β 之间的直线，斜率 = MRP',a:'在线上方 = 低估（收益偏高，会被买入）；在线下方 = 高估'}),
+   N('负 β 股票',{d:'期望收益可以低于 rf，因为它像衰退保险'}),
+   N('从股价反推 β',{a:'先算预期收益 E(R) = (Div₁ + P₁)/P₀ − 1，再代入 CAPM 解出 β'})]}),
   N('实际估计（Disney）',{c:[
-   N('rf',{d:'用国债收益率，期限和项目匹配（10 年项目用 10 年期）'}),
-   N('β',{d:'回归估计，常用 5 年月度数据；要权衡窗口长短、数据频率和基准指数'}),
-   N('MRP',{d:'例如 Damodaran 的隐含股权风险溢价'}),
-   N('得到股权成本 r_E',{x:'↔ T10 股权成本'})]})]}),
+   N('rf',{d:'用国债收益率，期限和项目匹配',a:'10 年项目用 10 年期国债：4.98%'}),
+   N('β',{d:'回归估计；要权衡窗口长短、数据频率和基准指数',a:'Yahoo 5 年月度 β = 1.43'}),
+   N('MRP',{d:'Damodaran 隐含股权风险溢价',a:'4.23%'}),
+   N('得到股权成本 r_E',{a:'4.98% + 1.43 × 4.23% = 11.03%',x:'↔ T10 股权成本'})]})]}),
  N('T10 资本成本',{id:'t10',cls:'top',d:'公司整体的 r',c:[
   N('股权成本 r_E',{d:'无法直接观察，只能估计',c:[
-   N('CAPM 法',{f:'r_E = rf + β_E·MRP',d:'AT&T：3% + 0.6 × 6% = 6.6%',x:'↔ T9'}),
-   N('股利增长模型',{f:'r_E = Div₁/P₀ + g',d:'Greater States：4 × 1.06/60 + 6% ≈ 13.07%'}),
-   N('两种方法假设不同',{d:'结果不必一致'})]}),
+   N('CAPM 法',{f:'r_E = rf + β_E·MRP',x:'↔ T9'}),
+   N('股利增长模型',{f:'r_E = Div₁/P₀ + g',a:'题目给的“刚付的股利”是 Div₀，要先乘 (1 + g) 得到 Div₁'}),
+   N('两种方法假设不同',{d:'CAPM 假设 β 和 MRP 准确；股利增长模型假设股利和增长率准确且 g 不变。结果不必一致'})]}),
   N('债务成本 r_D',{c:[
-   N('用现有债券的 YTM',{d:'不是票面利率；没有 YTM 时，按信用评级找同级新债的收益率'}),
-   N('税后成本',{f:'r_D(1 − T_C)',d:'利息可以抵税，股利不行',x:'↔ T11 利息税盾'})]}),
+   N('用现有债券的 YTM',{d:'不是票面利率',a:'计算器：N = 剩余期数，PV = −价格，PMT = 票息，FV = 1000，求 I/Y。半年付息时 N × 2、PMT ÷ 2，结果再 × 2'}),
+   N('没有 YTM 时看信用评级',{a:'r_D = rf + 同评级债券的信用利差，例如 5% + 0.64% = 5.64%'}),
+   N('刚按面值发行的新债',{a:'按面值发行时 YTM = 新票面利率（Growth Co. 用 6.5%，不是旧债的 6%）'}),
+   N('税后成本',{f:'r_D(1 − T_C)',d:'利息可以抵税，股利不行',a:'r_D 是税前成本，r_D(1 − T) 是“实际”成本',x:'↔ T11 利息税盾'})]}),
   N('优先股成本',{f:'r_pfd = Div_pfd/P_pfd',d:'按永续年金计算'}),
   N('WACC',{k:1,c:[
    N('公式',{k:1,f:'E/V·r_E + P/V·r_pfd + D/V·r_D(1−T_C)'}),
-   N('权重用市场价值',{d:'股票 = 股价 × 股数；债券 = 报价% × 面值'}),
-   N('适用条件',{d:'① 项目风险 = 公司平均风险 ② D/E 不变 ③ 杠杆主要通过税盾影响价值',x:'↔ T11 放松这些假设'})]}),
+   N('权重用市场价值',{d:'股票 = 股价 × 股数；债券 = 报价% × 面值',a:'MV Corp：股票要用 $50 × 600 万股 = $3 亿，不能用账面 $1 亿'}),
+   N('只知道 D/E 时怎么算权重',{a:'设 E = 1、D = D/E。例如 D/E = 0.22：D/V = 0.22/1.22 = 0.18，E/V = 1/1.22 = 0.82'}),
+   N('适用条件',{d:'① 项目风险 = 公司平均风险 ② D/E 不变 ③ 杠杆主要通过税盾影响价值',x:'↔ T11 放松这些假设'}),
+   N('公司 WACC 只适合平均项目',{a:'Disney 的 WACC 9.7% 是它“典型项目”的折现率'})]}),
   N('项目资本成本',{c:[
-   N('只用一个折现率会出错',{d:'电子部门 15% < 16.92% 应拒绝，铁路部门 10% > 9.88% 应接受；用公司 12.74% 会两个都判错'}),
+   N('只用一个折现率会出错',{d:'高风险部门会接受坏项目，低风险部门会拒绝好项目',a:'每个项目要和自己部门的 r 比，不是和公司的 12.74% 比'}),
    N('Pure-play 方法',{k:1,c:[
     N('① 找可比公司',{d:'只做单一业务、经营风险相近的上市公司'}),
-    N('② 去杠杆',{f:'β_A = β_E/(1 + D/E)',d:'用可比公司自己的 D/E'}),
+    N('② 去杠杆',{f:'β_A = β_E/(1 + D/E)',d:'用可比公司自己的 D/E，再取平均',a:'β_A 叫 unlevered beta，β_E 叫 levered beta'}),
     N('③ 再加杠杆',{f:'β_E = β_A(1 + D/E)',d:'用目标公司的 D/E'}),
     N('④ 用 CAPM 算 r_E，再算 WACC',{x:'↔ T9'})]}),
-   N('经营风险 vs 财务风险',{d:'β_A 反映业务本身；D/E 反映财务杠杆',x:'↔ T11 MM II'})]})]}),
+   N('经营风险 vs 财务风险',{f:'β_A = D/V·β_D + E/V·β_E',d:'设 β_D = 0 即得 β_E = β_A(1 + D/E)',x:'↔ T11 MM II'}),
+   N('D/E 上升时',{a:'D/E 从 0.33 升到 0.67：r_E 11.25% → 13.44%，但 WACC 8.88% → 8.76%',x:'↔ T11 情景 2'})]})]}),
  N('T11 资本结构',{id:'t11',cls:'top',d:'最优的 D/E 是多少',c:[
+  N('为什么关心 WACC',{f:'公司价值 = Σ FCFₜ/(1 + WACC)ᵗ',a:'WACC 越低，公司价值越高'}),
   N('度量方式',{f:'D/E 或 D/V = D/(D+E)'}),
   N('情景 1：完美资本市场',{c:[
-   N('MM I',{f:'V_L = V_U',d:'公司价值（披萨大小）由资产和现金流决定，资本结构只决定怎么切'}),
-   N('“负债更便宜”是错觉',{d:'负债越多，剩下的股权风险越大；股东现金流的波动也更大'}),
-   N('MM II',{f:'r_E = r_U + D/E·(r_U − r_D)',x:'↔ T10 β_E = β_A(1+D/E)'}),
+   N('MM I',{f:'V_L = V_U',d:'公司价值（披萨大小）由投资决策和现金流决定，资本结构只决定怎么切'}),
+   N('“负债更便宜”是错觉',{d:'负债越多，剩下的股权风险越大',a:'咖啡店：全股权时股东收益 −10% / 15% / 40%；一半借款（利率 5%）后变成 −25% / 25% / 75%。股东现金流波动从约 20% 放大到约 60%'}),
+   N('MM II',{f:'r_E = r_U + D/E·(r_U − r_D)',a:'无负债公司的 WACC 就是 r_U。题目给 D/V 时要先换成 D/E，例如 5% → 5/95',x:'↔ T10 β_E = β_A(1+D/E)'}),
+   N('股东没有变得更好',{a:'r_E 升高只是在补偿更高的风险'}),
    N('WACC = r_U',{d:'不随杠杆改变；公司价值也不变'})]}),
   N('情景 2：有公司税',{c:[
-   N('利息税盾',{f:'= T_C × 利息',d:'EBIT 1000、利息 400、税率 25% 时，投资者共得 850 而不是 750，多出的 100 就是税盾',x:'↔ T10 r_D(1−T)'}),
-   N('MM I（含税）',{f:'V_L = V_U + PV(税盾)',d:'永续债务时 = V_U + T_C·D'}),
+   N('利息税盾',{f:'= T_C × 利息',d:'EBIT 1000、利息 400、税率 25%：投资者共得 850 而不是 750',a:'有债时“净利润 + 利息”比无债时的净利润多出的部分，正好等于税盾',x:'↔ T10 r_D(1−T)'}),
+   N('MM I（含税）',{f:'V_L = V_U + PV(税盾)',d:'永续债务时 = V_U + T_C·D',a:'每年税盾 T_C·r_D·D，按 r_D 折现成永续年金，r_D 约掉后就是 T_C·D'}),
+   N('V_U 怎么算',{f:'V_U = FCF/r_U = EBIT(1 − T_C)/r_U',a:'r_U 可以用 CAPM 算；E = V_L − D'}),
    N('MM II（含税）',{f:'r_E = r_U + D/E·(1−T_C)(r_U − r_D)'}),
    N('结果',{d:'负债越多，WACC 越低、价值越高。那为什么公司不用 100% 负债？'})]}),
   N('情景 3：有税 + 财务困境',{c:[
-   N('财务困境成本',{d:'直接成本约占公司价值 3–4%（法律费用等）；间接成本约 10–20%（流失客户、供应商、员工，资产被迫贱卖）'}),
+   N('财务困境成本',{d:'直接成本约占公司价值 3–4%（法律费用等）；间接成本约 10–20%（流失客户、供应商、员工，资产被迫贱卖）',a:'如果负债会让每年 FCF 减少，困境成本的现值 = 每年减少额 ÷ r_U'}),
    N('权衡理论',{k:1,f:'V_L = V_U + PV(税盾) − PV(困境成本)'}),
-   N('WACC 先降后升',{d:'负债增加时 r_D 和 r_E 都上升；负债少时税盾占优，负债多时困境成本占优'}),
+   N('WACC 先降后升',{d:'负债少时税盾占优，负债多时困境成本占优',a:'r_D 也会上升：评级下降 → 信用利差扩大'}),
    N('最优资本结构 D*',{k:1,d:'公司价值最大 ⇔ WACC 最低',x:'↔ 回到 NPV 的 r'})]})]})
 ]});
 
@@ -317,8 +446,8 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const r=(n,depth)=>{
  const has=n.c&&n.c.length,id='n'+(uid++);
  const cls=['n',n.cls||'',n.k?'k':'',has?'c':''].join(' ');
- const inner=`<b>${esc(n.t)}${has?`<span class="cnt">+${n.c.length}</span>`:''}</b>${n.f?`<span class="f">${esc(n.f)}</span>`:''}${n.d?`<span class="d">${esc(n.d)}</span>`:''}${n.x?`<span class="x">${esc(n.x)}</span>`:''}`;
- return `<div class="br${depth>=2&&has?' shut':''}"${n.id?` id="${n.id}"`:''}><div class="${cls}" ${has?`tabindex="0" role="button" aria-expanded="${depth<2}"`:''} data-s="${esc((n.t+' '+(n.f||'')+' '+(n.d||'')+' '+(n.x||'')).toLowerCase())}">${inner}</div>${has?`<div class="kids">${n.c.map(k=>r(k,depth+1)).join('')}</div>`:''}</div>`;
+ const inner=`<b>${esc(n.t)}${has?`<span class="cnt">+${n.c.length}</span>`:''}</b>${n.f?`<span class="f">${esc(n.f)}</span>`:''}${n.d?`<span class="d">${esc(n.d)}</span>`:''}${n.x?`<span class="x">${esc(n.x)}</span>`:''}${n.a?`<span class="a">${esc(n.a)}</span>`:''}`;
+ return `<div class="br"${n.id?` id="${n.id}"`:''}><div class="${cls}" ${has?`tabindex="0" role="button" aria-expanded="true"`:''} data-s="${esc((n.t+' '+(n.f||'')+' '+(n.d||'')+' '+(n.x||'')+' '+(n.a||'')).toLowerCase())}">${inner}</div>${has?`<div class="kids">${n.c.map(k=>r(k,depth+1)).join('')}</div>`:''}</div>`;
 };
 tree.innerHTML=r(data,0);
 
